@@ -34,7 +34,7 @@ func (t Training) distance() float64 {
 // meanSpeed возвращает среднюю скорость бега или ходьбы.
 func (t Training) meanSpeed() float64 {
 	// вставьте ваш код ниже
-	return t.distance() / (t.Duration.Hours())
+	return t.distance() / t.Duration.Hours()
 }
 
 // Calories возвращает количество потраченных килокалорий на тренировке.
@@ -141,7 +141,7 @@ func (w Walking) Calories() float64 {
 	// вставьте ваш код ниже
 	speedMS := w.meanSpeed() / 3.6
 	heightM := w.Height / CmInM
-	return (CaloriesWeightMultiplier*w.Weight + (math.Pow(speedMS, 2)/heightM)*CaloriesMeanSpeedMultiplier*w.Weight) * w.Duration.Hours() * MinInHours
+	return (CaloriesWeightMultiplier*w.Weight + (math.Pow(speedMS, 2)/heightM)*CaloriesSpeedHeightMultiplier*w.Weight) * w.Duration.Hours() * MinInHours
 }
 
 // TrainingInfo возвращает структуру InfoMessage с информацией о проведенной тренировке.
